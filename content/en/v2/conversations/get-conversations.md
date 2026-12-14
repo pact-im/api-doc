@@ -4,7 +4,7 @@ description: "Returns a paginated list of company conversations"
 section: "v2"
 ---
 
-Returns paginated conversations of the company sorted by `last_updated_at`.
+Returns paginated conversations of the company sorted by `last_updated_at`. Conversations with the same `last_updated_at` are sorted by `id`.
 
 By default, 25 conversations are returned per page.
 
