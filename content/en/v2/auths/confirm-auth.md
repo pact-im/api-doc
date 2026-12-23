@@ -20,6 +20,38 @@ The same QR code is also delivered through the `update` webhook event.
 
 When the QR code expires, another `update` webhook event is sent containing a new QR code.
 
+### MAX with two-factor authentication
+
+1. Create an auth with `provider: "max"` and scan the QR code.
+2. If MAX requests a two-factor authentication password, the auth in the `initial` state will have `password_needed: true`. You can check this field in the [company auth list](/v2/auths/get-company-auths) response.
+3. Provide the password when [enabling the auth](/v2/auths/enable-auth):
+
+   `PUT/PATCH https://api.pact.im/api/p2/companies/{company_id}/auths/{id}/enable`
+
+   ```json
+   {
+     "password": "YOUR_2FA_PASSWORD"
+   }
+   ```
+
+If the password is incorrect, the API returns a validation error. On successful authentication, the auth state changes to `enabled`.
+
+### Telegram Personal with two-factor authentication
+
+1. Create an auth with `provider: "telegram_personal"` and scan the QR code or use [code authentication](#code-authentication).
+2. If Telegram requests a two-factor authentication password, the auth in the `initial` state will have `password_needed: true`. You can check this field in the [company auth list](/v2/auths/get-company-auths) response.
+3. Provide the password when [enabling the auth](/v2/auths/enable-auth):
+
+   `PUT/PATCH https://api.pact.im/api/p2/companies/{company_id}/auths/{id}/enable`
+
+   ```json
+   {
+     "password": "YOUR_2FA_PASSWORD"
+   }
+   ```
+
+If the password is incorrect, the API returns a validation error. On successful authentication, the response contains the auth in the `enabled` state.
+
 ## Code authentication
 
 Code authentication is available for:
@@ -50,6 +82,8 @@ Request:
   "code": "12345"
 }
 ```
+
+If Telegram also requests a two-factor authentication password, the response will contain `password_needed: true`. Send the password in a separate request to the same endpoint, as described above under “Telegram Personal with two-factor authentication”.
 
 ## OAuth authentication
 
