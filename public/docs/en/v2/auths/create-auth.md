@@ -43,8 +43,8 @@ Message synchronization is supported only by the following providers:
 | Provider | Create Parameters | Enable Parameters |
 |----------|-------------------|-------------------|
 | `whatsapp` | `provider`, optional `phone_number`, optional `sync_period` | No additional parameters |
-| `telegram_personal` | `provider`, optional `phone_number`, optional `sync_period` | `code` is required only when using Code authentication. Re-enabling a disabled auth requires no additional parameters. |
-| `max` | `provider`, optional `sync_period` | No additional parameters |
+| `telegram_personal` | `provider`, optional `phone_number`, optional `sync_period` | `code` is required for code authentication; `password` is required if a two-factor authentication password is requested. Re-enabling a disabled auth requires no additional parameters. |
+| `max` | `provider`, optional `sync_period` | `password` is required if a two-factor authentication password is requested. |
 | `telegram` | `provider`, `token` | No additional parameters |
 | `viber` | `provider`, `token` | No additional parameters |
 | `odnoklassniki` | `provider`, `token` | No additional parameters |
